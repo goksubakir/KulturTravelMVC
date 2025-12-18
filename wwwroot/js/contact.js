@@ -5,13 +5,13 @@ function sendMessage() {
     const message = document.getElementById("message").value;
     
     if (!name || !email || !message) {
-        alert("Lütfen tüm alanları doldurun!");
+        alert("Please fill in all fields!");
         return false;
     }
     
-    alert(`${name}, mesajınız başarıyla gönderildi ✅`);
+    alert(`${name}, your message has been sent successfully ✅`);
     
-    // Formu temizle
+    // Clear form
     document.getElementById("name").value = "";
     document.getElementById("email").value = "";
     document.getElementById("message").value = "";

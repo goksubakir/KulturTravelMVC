@@ -1,10 +1,10 @@
 @model List<KulturTravelMVC.Models.User>
 @{
-    ViewBag.Title = "Kullanıcı Yönetimi | Kültür Travel";
+    ViewBag.Title = "User Management | Kültür Travel";
     Layout = null;
 }
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,17 +46,17 @@
 </head>
 <body>
     <header style="background-color: #0c3563 !important; color: white !important; text-align: center; padding: 15px 0;">
-        <h1>Kültür Travel - Admin Paneli</h1>
+        <h1>Kültür Travel - Admin Panel</h1>
     </header>
 
     <nav style="background-color: #417fae !important; display: flex; justify-content: center; gap: 30px; padding: 10px;">
-        @Html.ActionLink("Otel Yönetimi", "Dashboard", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Kullanıcı Yönetimi", "Users", "Admin", null, new { @class = "active", style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Çıkış Yap", "Logout", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Hotel Management", "Dashboard", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("User Management", "Users", "Admin", null, new { @class = "active", style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Sign Out", "Logout", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
     </nav>
 
     <div class="admin-container">
-        <h2 style="color: #0077b6; margin-bottom: 30px;">Kullanıcı Yönetimi</h2>
+        <h2 style="color: #0077b6; margin-bottom: 30px;">User Management</h2>
 
         @if (TempData["Message"] != null)
         {
@@ -69,11 +69,11 @@
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Ad Soyad</th>
-                    <th>E-posta</th>
-                    <th>Rol</th>
-                    <th>Kayıt Tarihi</th>
-                    <th>İşlemler</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Registration Date</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -81,7 +81,7 @@
                 {
                     <tr>
                         <td colspan="6" style="text-align: center; padding: 30px; color: #666;">
-                            Henüz kullanıcı bulunmamaktadır.
+                            No users found yet.
                         </td>
                     </tr>
                 }
@@ -98,7 +98,7 @@
                             <td>
                                 <form method="post" action="@Url.Action("DeleteUser")" style="display: inline;">
                                     <input type="hidden" name="id" value="@user.Id" />
-                                    <button type="submit" class="btn-delete" onclick="return confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?')">Sil</button>
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
                                 </form>
                             </td>
                         </tr>

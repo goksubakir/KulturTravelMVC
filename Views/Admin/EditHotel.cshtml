@@ -1,11 +1,11 @@
 @model KulturTravelMVC.Models.Hotel
 @using Newtonsoft.Json
 @{
-    ViewBag.Title = "Otel Düzenle | Kültür Travel";
+    ViewBag.Title = "Edit Hotel | Kültür Travel";
     Layout = null;
 }
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -137,17 +137,17 @@
 </head>
 <body>
     <header style="background-color: #0c3563 !important; color: white !important; text-align: center; padding: 15px 0;">
-        <h1>Kültür Travel - Admin Paneli</h1>
+        <h1>Kültür Travel - Admin Panel</h1>
     </header>
 
     <nav style="background-color: #417fae !important; display: flex; justify-content: center; gap: 30px; padding: 10px;">
-        @Html.ActionLink("Otel Yönetimi", "Dashboard", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Kullanıcı Yönetimi", "Users", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Çıkış Yap", "Logout", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Hotel Management", "Dashboard", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("User Management", "Users", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Sign Out", "Logout", "Admin", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
     </nav>
 
     <div class="edit-container">
-        <h2 style="color: #0077b6; margin-bottom: 30px;">Otel Düzenle</h2>
+        <h2 style="color: #0077b6; margin-bottom: 30px;">Edit Hotel</h2>
 
         @if (TempData["Error"] != null)
         {
@@ -159,72 +159,72 @@
         <form method="post" action="@Url.Action("UpdateHotel")" id="hotelForm">
             <input type="hidden" name="Id" id="Id" value="@Model.Id" />
 
-            <!-- OTEL BİLGİLERİ -->
-            <div class="section-title">Otel Bilgileri</div>
+            <!-- HOTEL INFORMATION -->
+            <div class="section-title">Hotel Information</div>
 
             <div class="form-group">
-                <label>Otel Adı *</label>
+                <label>Hotel Name *</label>
                 <input type="text" name="Name" id="Name" value="@Model.Name" required />
             </div>
 
             <div class="form-row">
                 <div class="form-group">
-                    <label>Ülke *</label>
+                    <label>Country *</label>
                     <input type="text" name="Country" id="Country" value="@Model.Country" required />
                 </div>
                 <div class="form-group">
-                    <label>Şehir *</label>
+                    <label>City *</label>
                     <input type="text" name="City" id="City" value="@Model.City" required />
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Adres *</label>
+                <label>Address *</label>
                 <input type="text" name="Address" id="Address" value="@Model.Address" required />
             </div>
 
             <div class="form-row">
                 <div class="form-group">
-                    <label>Fiyat (Gece) *</label>
+                    <label>Price (Night) *</label>
                     <input type="number" name="PricePerNight" id="PricePerNight" step="0.01" min="0" value="@Model.PricePerNight" required />
-                    <small>₺ cinsinden</small>
+                    <small>In ₺</small>
                 </div>
                 <div class="form-group">
-                    <label>Yıldız Sayısı *</label>
+                    <label>Star Rating *</label>
                     <select name="StarRating" id="StarRating" required>
-                        <option value="1" @(Model.StarRating == 1 ? "selected" : "")>1 Yıldız</option>
-                        <option value="2" @(Model.StarRating == 2 ? "selected" : "")>2 Yıldız</option>
-                        <option value="3" @(Model.StarRating == 3 ? "selected" : "")>3 Yıldız</option>
-                        <option value="4" @(Model.StarRating == 4 ? "selected" : "")>4 Yıldız</option>
-                        <option value="5" @(Model.StarRating == 5 ? "selected" : "")>5 Yıldız</option>
+                        <option value="1" @(Model.StarRating == 1 ? "selected" : "")>1 Star</option>
+                        <option value="2" @(Model.StarRating == 2 ? "selected" : "")>2 Stars</option>
+                        <option value="3" @(Model.StarRating == 3 ? "selected" : "")>3 Stars</option>
+                        <option value="4" @(Model.StarRating == 4 ? "selected" : "")>4 Stars</option>
+                        <option value="5" @(Model.StarRating == 5 ? "selected" : "")>5 Stars</option>
                     </select>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Açıklama *</label>
+                <label>Description *</label>
                 <textarea name="Description" id="Description" rows="5" required>@Model.Description</textarea>
             </div>
 
             <div class="form-group">
-                <label>Görseller</label>
-                <input type="text" id="imagesInput" value="@string.Join(", ", Model.Images ?? new List<string>())" placeholder="Görsel URL'lerini virgülle ayırın (örn: /Content/images/otel1.jpg, /Content/images/otel2.jpg)" />
+                <label>Images</label>
+                <input type="text" id="imagesInput" value="@string.Join(", ", Model.Images ?? new List<string>())" placeholder="Separate image URLs with commas (e.g.: /Content/images/otel1.jpg, /Content/images/otel2.jpg)" />
                 <input type="hidden" name="Images" id="Images" />
-                <small>Görsel URL'lerini virgülle ayırın. Örnek: /Content/images/otel1.jpg, /Content/images/otel2.jpg</small>
+                <small>Separate image URLs with commas. Example: /Content/images/otel1.jpg, /Content/images/otel2.jpg</small>
             </div>
 
-            <!-- ODA BİLGİLERİ -->
+            <!-- ROOM INFORMATION -->
             <div class="rooms-section">
-                <div class="section-title">Oda Tipleri</div>
+                <div class="section-title">Room Types</div>
                 <div id="roomsContainer">
-                    <!-- Mevcut odalar buraya eklenecek -->
+                    <!-- Existing rooms will be added here -->
                 </div>
-                <button type="button" class="btn-add-room" onclick="addRoom()">+ Yeni Oda Ekle</button>
+                <button type="button" class="btn-add-room" onclick="addRoom()">+ Add New Room</button>
             </div>
 
             <div style="margin-top: 30px; text-align: center;">
-                <button type="submit" class="btn-submit">Güncelle</button>
-                @Html.ActionLink("İptal", "Dashboard", "Admin", null, new { @class = "btn-cancel" })
+                <button type="submit" class="btn-submit">Update</button>
+                @Html.ActionLink("Cancel", "Dashboard", "Admin", null, new { @class = "btn-cancel" })
             </div>
         </form>
     </div>
@@ -269,31 +269,31 @@
 
             roomDiv.innerHTML = `
                 <div class="room-header">
-                    <div class="room-title">Oda ${roomCount}</div>
-                    <button type="button" class="btn-remove-room" onclick="removeRoom(${roomCount})">Odayı Kaldır</button>
+                    <div class="room-title">Room ${roomCount}</div>
+                    <button type="button" class="btn-remove-room" onclick="removeRoom(${roomCount})">Remove Room</button>
                 </div>
                 <div class="form-group">
-                    <label>Oda Tipi *</label>
-                    <input type="text" name="roomTypes" value="${roomType}" placeholder="Örn: Single, Double, Suite, Deluxe" required />
+                    <label>Room Type *</label>
+                    <input type="text" name="roomTypes" value="${roomType}" placeholder="E.g.: Single, Double, Suite, Deluxe" required />
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Maksimum Misafir Sayısı *</label>
+                        <label>Maximum Guests *</label>
                         <input type="number" name="roomMaxGuests" min="1" max="10" value="${maxGuests}" required />
                     </div>
                     <div class="form-group">
-                        <label>Gece Fiyatı (₺) *</label>
+                        <label>Price Per Night (₺) *</label>
                         <input type="number" name="roomPrices" step="0.01" min="0" value="${price}" required />
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Oda Açıklaması</label>
-                    <textarea name="roomDescriptions" rows="3" placeholder="Oda hakkında detaylı bilgi">${description}</textarea>
+                    <label>Room Description</label>
+                    <textarea name="roomDescriptions" rows="3" placeholder="Detailed information about the room">${description}</textarea>
                 </div>
                 <div class="form-group">
-                    <label>Olanaklar (Amenities)</label>
-                    <input type="text" name="roomAmenities" value="${amenities}" placeholder="Virgülle ayırın: WiFi, TV, Klima, Balkon, Jakuzi" />
-                    <small>Olanakları virgülle ayırın. Örnek: WiFi, TV, Klima, Balkon</small>
+                    <label>Amenities</label>
+                    <input type="text" name="roomAmenities" value="${amenities}" placeholder="Separate with commas: WiFi, TV, AC, Balcony, Jacuzzi" />
+                    <small>Separate amenities with commas. Example: WiFi, TV, AC, Balcony</small>
                 </div>
             `;
             container.appendChild(roomDiv);
@@ -304,7 +304,7 @@
             if (room && document.querySelectorAll('.room-item').length > 1) {
                 room.remove();
             } else {
-                alert('En az bir oda olmalıdır!');
+                alert('There must be at least one room!');
             }
         }
 
@@ -317,12 +317,12 @@
             imagesHidden.value = JSON.stringify(images);
         });
 
-        // Form submit kontrolü
+        // Form submit check
         document.getElementById('hotelForm').addEventListener('submit', function(e) {
             const roomItems = document.querySelectorAll('.room-item');
             if (roomItems.length === 0) {
                 e.preventDefault();
-                alert('En az bir oda olmalıdır!');
+                alert('There must be at least one room!');
                 return false;
             }
 

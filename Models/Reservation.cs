@@ -14,6 +14,8 @@ namespace KulturTravelMVC.Models
         public DateTime CheckInDate { get; set; }
         public DateTime CheckOutDate { get; set; }
         public int NumberOfGuests { get; set; }
+        public int Adults { get; set; }
+        public int Children { get; set; }
         public decimal TotalPrice { get; set; }
         public string Status { get; set; } // Pending, Confirmed, Cancelled
         public DateTime CreatedAt { get; set; }
@@ -22,6 +24,19 @@ namespace KulturTravelMVC.Models
         {
             Status = "Pending";
             CreatedAt = DateTime.Now;
+            Adults = 1;
+            Children = 0;
+        }
+
+        /// <summary>
+        /// Calculates total price based on room price, nights, and guest multiplier
+        /// Formula: TotalPrice = PricePerNight × Nights × (Adults + Children × 0.5)
+        /// Adults pay full price, children pay 50%
+        /// </summary>
+        public static decimal CalculateTotalPrice(decimal pricePerNight, int nights, int adults, int children)
+        {
+            decimal guestMultiplier = adults + (children * 0.5m);
+            return pricePerNight * nights * guestMultiplier;
         }
     }
 }
