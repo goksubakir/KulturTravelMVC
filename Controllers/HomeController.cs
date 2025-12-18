@@ -1,13 +1,8 @@
-<<<<<<< HEAD
-﻿using System;
+using System;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Net;
 using System.Net.Mail;
-=======
-﻿using System.Configuration;
-using System.Data.SqlClient;
->>>>>>> origin/yeni-branch
 using System.Web.Mvc;
 using KulturTravelMVC.Models;
 
@@ -46,11 +41,7 @@ namespace KulturTravelMVC.Controllers
             {
                 con.Open();
                 SqlCommand cmd = new SqlCommand(
-<<<<<<< HEAD
-                    "SELECT TOP 1 hotel_name FROM dbo.Hotels",
-=======
                     "SELECT TOP 1 Name FROM dbo.Hotels",
->>>>>>> origin/yeni-branch
                     con
                 );
 
