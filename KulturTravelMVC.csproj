@@ -140,7 +140,6 @@
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AdminUserDbService.cs" />
-    <Compile Include="Services\HotelDbService.cs" />
     <Compile Include="Services\HotelService.cs" />
     <Compile Include="Services\ReservationDbService.cs" />
   </ItemGroup>
