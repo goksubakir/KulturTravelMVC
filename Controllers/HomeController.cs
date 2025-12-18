@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Net;
@@ -41,7 +41,7 @@ namespace KulturTravelMVC.Controllers
             {
                 con.Open();
                 SqlCommand cmd = new SqlCommand(
-                    "SELECT TOP 1 hotel_name FROM dbo.Hotels",
+                    "SELECT TOP 1 Name FROM dbo.Hotels",
                     con
                 );
 
