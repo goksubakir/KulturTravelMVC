@@ -65,11 +65,11 @@
     </header>
 
     <nav style="background-color: #417fae !important; display: flex; justify-content: center; gap: 30px; padding: 10px;">
-        @Html.ActionLink("Anasayfa", "Index", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Otel Ara", "Search", "Hotel", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Hakkımızda", "About", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("İletişim", "Contact", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Giriş Yap", "Login", "Auth", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Home", "Index", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Search Hotels", "Search", "Hotel", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("About Us", "About", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Contact", "Contact", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Sign In", "Login", "Auth", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
     </nav>
 
     <div class="reservation-container">
@@ -80,7 +80,9 @@
             <p><strong>Room Type:</strong> @Model.RoomType</p>
             <p><strong>Check-in:</strong> @Model.CheckInDate.ToString("dd MMMM yyyy")</p>
             <p><strong>Check-out:</strong> @Model.CheckOutDate.ToString("dd MMMM yyyy")</p>
-            <p><strong>Guests:</strong> @Model.NumberOfGuests</p>
+            <p><strong>Nights:</strong> @((Model.CheckOutDate - Model.CheckInDate).Days)</p>
+            <p><strong>Guests:</strong> @Model.Adults Adult(s) + @Model.Children Child(ren)</p>
+            <p style="font-size: 12px; color: #666; margin-top: 5px;"><em>Adults pay full price, children pay 50%</em></p>
             <p><strong>Total Price:</strong> <span style="font-size: 24px; color: #0077b6; font-weight: 600;">@Model.TotalPrice.ToString("N0") ₺</span></p>
         </div>
 
@@ -92,6 +94,8 @@
             <input type="hidden" name="CheckInDate" value="@Model.CheckInDate.ToString("yyyy-MM-dd")" />
             <input type="hidden" name="CheckOutDate" value="@Model.CheckOutDate.ToString("yyyy-MM-dd")" />
             <input type="hidden" name="NumberOfGuests" value="@Model.NumberOfGuests" />
+            <input type="hidden" name="Adults" value="@Model.Adults" />
+            <input type="hidden" name="Children" value="@Model.Children" />
             <input type="hidden" name="TotalPrice" value="@Model.TotalPrice" />
 
             <div class="form-group">
@@ -109,12 +113,12 @@
 
     <footer>
         <div class="footer-links">
-            @Html.ActionLink("Hakkımızda", "About", "Home") |
-            @Html.ActionLink("Bize Ulaşın", "Contact", "Home") |
-            <a href="#">Gizlilik Politikası</a> |
+            @Html.ActionLink("About Us", "About", "Home") |
+            @Html.ActionLink("Contact Us", "Contact", "Home") |
+            <a href="#">Privacy Policy</a> |
             <a href="#">Instagram</a>
         </div>
-        <p>&copy; 2025 Kültür Travel Portal. Tüm Hakları Saklıdır.</p>
+        <p>&copy; 2025 Kültür Travel Portal. All Rights Reserved.</p>
     </footer>
 
     <script>

@@ -1,31 +1,35 @@
-function loginUser() {
+async function loginUser() {
     const email = document.getElementById("loginEmail").value;
     const password = document.getElementById("loginPassword").value;
-    const storedUser = JSON.parse(localStorage.getItem("user"));
-  
-    if (!storedUser) {
-      alert("Henüz kayıtlı kullanıcı bulunamadı!");
-      return false;
-    }
-  
-    if (email === storedUser.email && password === storedUser.password) {
-      alert(`Hoş geldiniz, ${storedUser.fullname}!`);
-      localStorage.setItem("loggedIn", "true");
-      
-      // Set session on server
-      fetch('/Auth/SetSession', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: `email=${encodeURIComponent(email)}&name=${encodeURIComponent(storedUser.fullname)}`
-      }).then(() => {
+
+    try {
+        const res = await fetch("/Auth/DoLogin", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            credentials: "same-origin",
+            body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+        });
+
+        const data = await res.json();
+
+        if (!data.success) {
+            alert(data.message || "Login failed!");
+            return false;
+        }
+
+        // ✅ Sync with localStorage as UI still uses it
+        localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("user", JSON.stringify({
+            fullname: data.fullName || "",
+            email: data.email || email
+        }));
+
+        alert("Login successful ✅");
         window.location.href = "/Home/Index";
-      });
-    } else {
-      alert("E-posta veya şifre hatalı!");
+        return false;
+
+    } catch (err) {
+        alert("Login error: " + err.message);
+        return false;
     }
-  
-    return false;
-  }
-  
+}

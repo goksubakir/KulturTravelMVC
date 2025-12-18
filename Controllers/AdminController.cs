@@ -9,11 +9,12 @@ namespace KulturTravelMVC.Controllers
     public class AdminController : Controller
     {
         private readonly HotelService _hotelService;
-        private static List<User> _users = new List<User>();
+        private readonly AdminUserDbService _userDb;
 
         public AdminController()
         {
             _hotelService = HotelService.Instance;
+            _userDb = new AdminUserDbService();
         }
 
         // Admin giriş sayfası
@@ -26,7 +27,7 @@ namespace KulturTravelMVC.Controllers
         [HttpPost]
         public ActionResult Login(string email, string password)
         {
-            // Basit admin kontrolü (gerçek uygulamada veritabanından kontrol edilmeli)
+            // Basit admin kontrolü (şimdilik sabit)
             if (email == "admin@kultur.com" && password == "admin123")
             {
                 Session["AdminEmail"] = email;
@@ -45,13 +46,11 @@ namespace KulturTravelMVC.Controllers
             return RedirectToAction("Login");
         }
 
-        // Admin dashboard
+        // Admin dashboard (otel yönetimi)
         public ActionResult Dashboard()
         {
             if (!IsAdminLoggedIn())
-            {
                 return RedirectToAction("Login");
-            }
 
             var hotels = _hotelService.GetAllHotels();
             return View(hotels);
@@ -61,29 +60,22 @@ namespace KulturTravelMVC.Controllers
         public ActionResult EditHotel(int id)
         {
             if (!IsAdminLoggedIn())
-            {
                 return RedirectToAction("Login");
-            }
 
             var hotel = _hotelService.GetHotelById(id);
-            if (hotel == null)
-            {
-                return HttpNotFound();
-            }
+            if (hotel == null) return HttpNotFound();
 
             return View(hotel);
         }
 
         // Otel güncelleme
         [HttpPost]
-        public ActionResult UpdateHotel(int Id, string Name, string Country, string City, string Address, string Description, 
-            decimal? PricePerNight, int? StarRating, string Images, 
+        public ActionResult UpdateHotel(int Id, string Name, string Country, string City, string Address, string Description,
+            decimal? PricePerNight, int? StarRating, string Images,
             string[] roomTypes, int[] roomMaxGuests, decimal[] roomPrices, string[] roomDescriptions, string[] roomAmenities)
         {
             if (!IsAdminLoggedIn())
-            {
                 return RedirectToAction("Login");
-            }
 
             var existing = _hotelService.GetHotelById(Id);
             if (existing == null)
@@ -92,8 +84,7 @@ namespace KulturTravelMVC.Controllers
                 return RedirectToAction("Dashboard");
             }
 
-            // Validasyon
-            if (string.IsNullOrWhiteSpace(Name) || string.IsNullOrWhiteSpace(Country) || 
+            if (string.IsNullOrWhiteSpace(Name) || string.IsNullOrWhiteSpace(Country) ||
                 string.IsNullOrWhiteSpace(City) || string.IsNullOrWhiteSpace(Address))
             {
                 TempData["Error"] = "Lütfen tüm zorunlu alanları doldurun.";
@@ -112,7 +103,6 @@ namespace KulturTravelMVC.Controllers
                 return RedirectToAction("EditHotel", new { id = Id });
             }
 
-            // Otel bilgilerini güncelle
             existing.Name = Name;
             existing.Country = Country;
             existing.City = City;
@@ -121,27 +111,17 @@ namespace KulturTravelMVC.Controllers
             existing.PricePerNight = PricePerNight.Value;
             existing.StarRating = StarRating.Value;
 
-            // Görselleri parse et
             if (!string.IsNullOrEmpty(Images))
             {
                 try
                 {
                     var parsedImages = Newtonsoft.Json.JsonConvert.DeserializeObject<List<string>>(Images);
                     if (parsedImages != null && parsedImages.Count > 0)
-                    {
-                        // Yeni görseller varsa güncelle
                         existing.Images = parsedImages;
-                    }
-                    // Eğer parse başarılı ama liste boşsa, mevcut görselleri koru (hiçbir şey yapma)
                 }
-                catch
-                {
-                    // JSON parse hatası durumunda mevcut görselleri koru (hiçbir şey yapma)
-                }
+                catch { /* mevcut görseller kalsın */ }
             }
-            // Images null veya boş string ise mevcut görselleri koru (hiçbir şey yapma)
 
-            // Odaları güncelle
             existing.Rooms = new List<Room>();
             if (roomTypes != null && roomTypes.Length > 0)
             {
@@ -161,10 +141,12 @@ namespace KulturTravelMVC.Controllers
                             Amenities = new List<string>()
                         };
 
-                        // Amenities'i parse et (virgülle ayrılmış)
                         if (roomAmenities != null && i < roomAmenities.Length && !string.IsNullOrEmpty(roomAmenities[i]))
                         {
-                            room.Amenities = roomAmenities[i].Split(',').Select(a => a.Trim()).Where(a => !string.IsNullOrEmpty(a)).ToList();
+                            room.Amenities = roomAmenities[i].Split(',')
+                                .Select(a => a.Trim())
+                                .Where(a => !string.IsNullOrEmpty(a))
+                                .ToList();
                         }
 
                         existing.Rooms.Add(room);
@@ -181,9 +163,7 @@ namespace KulturTravelMVC.Controllers
         public ActionResult DeleteHotel(int id)
         {
             if (!IsAdminLoggedIn())
-            {
                 return RedirectToAction("Login");
-            }
 
             _hotelService.DeleteHotel(id);
             TempData["Message"] = "Otel başarıyla silindi.";
@@ -195,25 +175,20 @@ namespace KulturTravelMVC.Controllers
         public ActionResult AddHotel()
         {
             if (!IsAdminLoggedIn())
-            {
                 return RedirectToAction("Login");
-            }
 
             return View();
         }
 
         // Yeni otel ekleme işlemi
         [HttpPost]
-        public ActionResult AddHotel(string Name, string Country, string City, string Address, string Description, 
-            decimal PricePerNight, int StarRating, string Images, 
+        public ActionResult AddHotel(string Name, string Country, string City, string Address, string Description,
+            decimal PricePerNight, int StarRating, string Images,
             string[] roomTypes, int[] roomMaxGuests, decimal[] roomPrices, string[] roomDescriptions, string[] roomAmenities)
         {
             if (!IsAdminLoggedIn())
-            {
                 return RedirectToAction("Login");
-            }
 
-            // Hotel objesi oluştur
             var hotel = new Hotel
             {
                 Name = Name,
@@ -227,7 +202,6 @@ namespace KulturTravelMVC.Controllers
                 Rooms = new List<Room>()
             };
 
-            // Görselleri parse et
             if (!string.IsNullOrEmpty(Images))
             {
                 try
@@ -236,12 +210,10 @@ namespace KulturTravelMVC.Controllers
                 }
                 catch
                 {
-                    // JSON parse hatası durumunda boş liste
                     hotel.Images = new List<string>();
                 }
             }
 
-            // Odaları oluştur
             if (roomTypes != null && roomTypes.Length > 0)
             {
                 int roomId = 1;
@@ -252,7 +224,7 @@ namespace KulturTravelMVC.Controllers
                         var room = new Room
                         {
                             Id = roomId++,
-                            HotelId = 0, // Hotel ID henüz yok, sonra set edilecek
+                            HotelId = 0,
                             Type = roomTypes[i],
                             MaxGuests = roomMaxGuests != null && i < roomMaxGuests.Length ? roomMaxGuests[i] : 2,
                             PricePerNight = roomPrices != null && i < roomPrices.Length ? roomPrices[i] : 0,
@@ -260,10 +232,12 @@ namespace KulturTravelMVC.Controllers
                             Amenities = new List<string>()
                         };
 
-                        // Amenities'i parse et (virgülle ayrılmış)
                         if (roomAmenities != null && i < roomAmenities.Length && !string.IsNullOrEmpty(roomAmenities[i]))
                         {
-                            room.Amenities = roomAmenities[i].Split(',').Select(a => a.Trim()).Where(a => !string.IsNullOrEmpty(a)).ToList();
+                            room.Amenities = roomAmenities[i].Split(',')
+                                .Select(a => a.Trim())
+                                .Where(a => !string.IsNullOrEmpty(a))
+                                .ToList();
                         }
 
                         hotel.Rooms.Add(room);
@@ -276,34 +250,27 @@ namespace KulturTravelMVC.Controllers
             return RedirectToAction("Dashboard");
         }
 
-        // Kullanıcı listesi
+        // ✅ Kullanıcı listesi (DB'den)
         public ActionResult Users()
         {
             if (!IsAdminLoggedIn())
-            {
                 return RedirectToAction("Login");
-            }
 
-            // Get users from localStorage (will be handled by JS in real app)
-            // For now, return empty list
-            return View(new List<User>());
+            var users = _userDb.GetAllUsers();
+            return View(users);
         }
 
-        // Kullanıcı silme
+        // ✅ Kullanıcı silme (DB'den)
         [HttpPost]
         public ActionResult DeleteUser(int id)
         {
             if (!IsAdminLoggedIn())
-            {
                 return RedirectToAction("Login");
-            }
 
-            var user = _users.FirstOrDefault(u => u.Id == id);
-            if (user != null)
-            {
-                _users.Remove(user);
-                TempData["Message"] = "Kullanıcı başarıyla silindi.";
-            }
+            if (_userDb.DeleteUserById(id, out string msg))
+                TempData["Message"] = msg;
+            else
+                TempData["Error"] = msg;
 
             return RedirectToAction("Users");
         }

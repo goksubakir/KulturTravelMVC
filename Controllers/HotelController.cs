@@ -63,9 +63,9 @@ namespace KulturTravelMVC.Controllers
             return View(hotel);
         }
 
-        // Oda seçimi
+        // Room selection with per-person pricing
         [HttpPost]
-        public ActionResult SelectRoom(int hotelId, int roomId, System.DateTime checkIn, System.DateTime checkOut, int guests)
+        public ActionResult SelectRoom(int hotelId, int roomId, System.DateTime checkIn, System.DateTime checkOut, int guests, int adults = 1, int children = 0)
         {
             var hotel = _hotelService.GetHotelById(hotelId);
             if (hotel == null)
@@ -90,8 +90,13 @@ namespace KulturTravelMVC.Controllers
                 return HttpNotFound();
             }
 
+            // Calculate nights
             var nights = (checkOut - checkIn).Days;
-            var totalPrice = room.PricePerNight * nights;
+            
+            // Calculate total price with per-person pricing
+            // Formula: TotalPrice = PricePerNight × Nights × (Adults + Children × 0.5)
+            // Adults pay full price, children pay 50%
+            var totalPrice = Reservation.CalculateTotalPrice(room.PricePerNight, nights, adults, children);
 
             var reservation = new Reservation
             {
@@ -102,6 +107,8 @@ namespace KulturTravelMVC.Controllers
                 CheckInDate = checkIn,
                 CheckOutDate = checkOut,
                 NumberOfGuests = guests,
+                Adults = adults,
+                Children = children,
                 TotalPrice = totalPrice
             };
 

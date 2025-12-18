@@ -208,11 +208,11 @@
     </header>
 
     <nav style="background-color: #417fae !important; display: flex; justify-content: center; gap: 30px; padding: 10px;">
-        @Html.ActionLink("Anasayfa", "Index", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Otel Ara", "Search", "Hotel", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Hakkımızda", "About", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("İletişim", "Contact", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Giriş Yap", "Login", "Auth", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Home", "Index", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Search Hotels", "Search", "Hotel", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("About Us", "About", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Contact", "Contact", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Sign In", "Login", "Auth", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
     </nav>
 
     <div class="main-content">
@@ -241,7 +241,7 @@
                                         <line x1="8" y1="2" x2="8" y2="6"></line>
                                         <line x1="3" y1="10" x2="21" y2="10"></line>
                                     </svg>
-                                    <span>Check-in: <strong>@reservation.CheckInDate.ToString("dd MMMM yyyy")</strong></span>
+                                    <span>Check-in: <strong>@reservation.CheckInDate.ToString("dd MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</strong></span>
                                 </div>
                                 <div class="info-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -250,7 +250,7 @@
                                         <line x1="8" y1="2" x2="8" y2="6"></line>
                                         <line x1="3" y1="10" x2="21" y2="10"></line>
                                     </svg>
-                                    <span>Check-out: <strong>@reservation.CheckOutDate.ToString("dd MMMM yyyy")</strong></span>
+                                    <span>Check-out: <strong>@reservation.CheckOutDate.ToString("dd MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</strong></span>
                                 </div>
                                 <div class="info-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -274,7 +274,7 @@
                                     @reservation.TotalPrice.ToString("N0") ₺
                                 </div>
                                 <div class="reservation-date">
-                                    Reservation: @reservation.CreatedAt.ToString("dd MMMM yyyy HH:mm")
+                                    Reservation: @reservation.CreatedAt.ToString("dd MMMM yyyy HH:mm", System.Globalization.CultureInfo.GetCultureInfo("en-US"))
                                 </div>
                             </div>
                         </div>
@@ -297,12 +297,12 @@
 
     <footer>
         <div class="footer-links">
-            @Html.ActionLink("Hakkımızda", "About", "Home") |
-            @Html.ActionLink("Bize Ulaşın", "Contact", "Home") |
-            <a href="#">Gizlilik Politikası</a> |
+            @Html.ActionLink("About Us", "About", "Home") |
+            @Html.ActionLink("Contact Us", "Contact", "Home") |
+            <a href="#">Privacy Policy</a> |
             <a href="#">Instagram</a>
         </div>
-        <p>&copy; 2025 Kültür Travel Portal. Tüm Hakları Saklıdır.</p>
+        <p>&copy; 2025 Kültür Travel Portal. All Rights Reserved.</p>
     </footer>
 
     <!-- AUTH JS (Oturum kontrolü) -->

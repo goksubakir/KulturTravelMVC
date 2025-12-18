@@ -1,9 +1,9 @@
 ﻿@{
-    ViewBag.Title = "Kültür Travel | Anasayfa";
-    Layout = null; // Kendi header/nav/footer yapısını kullanıyor
+    ViewBag.Title = "Kültür Travel | Home";
+    Layout = null; // Uses its own header/nav/footer structure
 }
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,11 +20,11 @@
     </header>
 
     <nav style="background-color: #417fae !important; display: flex; justify-content: center; gap: 30px; padding: 10px;">
-        @Html.ActionLink("Anasayfa", "Index", "Home", null, new { @class = "active", style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Otel Ara", "Search", "Hotel", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Hakkımızda", "About", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("İletişim", "Contact", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Giriş Yap", "Login", "Auth", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Home", "Index", "Home", null, new { @class = "active", style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Search Hotels", "Search", "Hotel", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("About Us", "About", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Contact", "Contact", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Sign In", "Login", "Auth", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
     </nav>
 
     <section class="hero">
@@ -38,20 +38,20 @@
         </div>
 
         <div class="hero-text">
-            <h2>Hayalinizdeki Tatili Planlayın</h2>
+            <h2>Plan Your Dream Vacation</h2>
             <p>The hotel you are looking for is just one click away!</p>
-            @Html.ActionLink("Keşfetmeye Başla", "Search", "Hotel", null, new { style = "background: linear-gradient(135deg, #00bcd4 0%, #00838f 100%); color: white; padding: 15px 40px; border-radius: 10px; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 20px; transition: all 0.3s ease;" })
+            @Html.ActionLink("Start Exploring", "Search", "Hotel", null, new { style = "background: linear-gradient(135deg, #00bcd4 0%, #00838f 100%); color: white; padding: 15px 40px; border-radius: 10px; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 20px; transition: all 0.3s ease;" })
         </div>
     </section>
 
     <footer>
         <div class="footer-links">
-            @Html.ActionLink("Hakkımızda", "About", "Home") |
-            @Html.ActionLink("Bize Ulaşın", "Contact", "Home") |
-            <a href="#">Gizlilik Politikası</a> |
+            @Html.ActionLink("About Us", "About", "Home") |
+            @Html.ActionLink("Contact Us", "Contact", "Home") |
+            <a href="#">Privacy Policy</a> |
             <a href="#">Instagram</a>
         </div>
-        <p>&copy; 2025 Kültür Travel Portal. Tüm Hakları Saklıdır.</p>
+        <p>&copy; 2025 Kültür Travel Portal. All Rights Reserved.</p>
     </footer>
 
     <!-- AUTH JS (Oturum kontrolü) -->

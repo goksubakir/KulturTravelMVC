@@ -1,9 +1,9 @@
 @{
-    ViewBag.Title = "Hakkımızda | Kültür Travel";
-    Layout = null; // Kendi header/nav/footer yapısını kullanıyor
+    ViewBag.Title = "About Us | Kültür Travel";
+    Layout = null; // Uses its own header/nav/footer structure
 }
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,10 +23,10 @@
 
     <nav style="background-color: #417fae !important; display: flex; justify-content: center; gap: 30px; padding: 10px;">
         @Html.ActionLink("Home", "Index", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Otel Ara", "Search", "Hotel", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Search Hotels", "Search", "Hotel", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
         @Html.ActionLink("About Us", "About", "Home", null, new { @class = "active", style = "color: white !important; text-decoration: none; font-weight: 500;" })
         @Html.ActionLink("Contact", "Contact", "Home", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
-        @Html.ActionLink("Giriş Yap", "Login", "Auth", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
+        @Html.ActionLink("Sign In", "Login", "Auth", null, new { style = "color: white !important; text-decoration: none; font-weight: 500;" })
     </nav>
 
     <!-- HERO BANNER -->
